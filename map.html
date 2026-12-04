@@ -20,6 +20,8 @@
     --land:#1b0f3a; --border:#34205e; --glow-op:.6; --ocean-1:#1d0b47; --ocean-2:#0b0424; --atmo:#ff6a3d;
     --scan:.025; --radius:999px; --radius-card:16px; --card-bg:rgba(255,255,255,.02); --chip-glow:rgba(255,45,111,.25);
     --r1:#ffe45c; --r2:#ffb21f; --r3:#ff6a3d; --r4:#ff2d6f;
+    --c1:#d9663f; --c2:#d6b356; --c3:#c93d6a; --c4:#d9913a; /* chart bars: muted heat colors */
+    --quote-corner:#9b5cf0;
   }
   body[data-theme="night"] {
     --bg:#060807; --bg-2:#0b0f0d; --ink:#e7ece8; --ink-2:#8f9a93; --line:#222b26;
@@ -30,6 +32,8 @@
     --land:#151c18; --border:#26302b; --glow-op:.35; --ocean-1:#0f1512; --ocean-2:#050706; --atmo:#9dffbf;
     --scan:.035; --radius:0; --radius-card:0; --card-bg:transparent; --chip-glow:rgba(157,255,191,.15);
     --r1:#e7ece8; --r2:#9dffbf; --r3:#5fb98a; --r4:#ff5a5a;
+    --c1:#6fae8c; --c2:#c3cbc6; --c3:#4f8f6c; --c4:#9cc9ae; /* chart bars: muted greens */
+    --quote-corner:#8f9a93;
   }
 
   /* ---------- BASE ---------- */
@@ -136,6 +140,50 @@
   .lines { display:grid; gap:10px; }
   .lines span { display:block; height:9px; border-radius:2px; background:var(--line); }
   .lines span:nth-child(2) { width:93%; } .lines span:nth-child(3) { width:70%; }
+  /* region chart (positive-sentiment bars) */
+  .rchart { margin:28px 0 0; padding:20px; border:1px solid var(--line); border-radius:var(--radius-card); background:var(--card-bg); }
+  .rchart-big {
+    display:block; font-family:var(--title-font); font-weight:var(--title-weight); letter-spacing:var(--title-track);
+    font-size:2.6rem; line-height:1; background:var(--name-fill); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .rchart-head { margin:10px 0 0; font-size:1rem; line-height:1.5; color:var(--ink); }
+  .rchart-q { margin:12px 0 0; font:400 11px/1.6 'JetBrains Mono',monospace; color:var(--ink-2); }
+  .bars { display:grid; gap:12px; margin-top:22px; }
+  .bar-row { position:relative; display:grid; grid-template-columns:92px 1fr 40px; align-items:center; gap:12px; outline:none; }
+  .bar-row .bl { font-size:.9rem; color:var(--ink); }
+  .bar-row .bt { position:relative; height:8px; border-radius:0 2px 2px 0; background:color-mix(in srgb, var(--line) 45%, transparent); }
+  .bar-row .bf {
+    position:relative; display:block; height:100%; width:0; border-radius:0 2px 2px 0;
+    background:linear-gradient(90deg, color-mix(in srgb, var(--rc) 18%, transparent), var(--rc));
+    transition:width .9s cubic-bezier(.3,.8,.3,1), opacity .2s;
+  }
+  .bar-row .bf::after {
+    content:""; position:absolute; right:0; top:-3px; bottom:-3px; width:2px; border-radius:1px;
+    background:color-mix(in srgb, var(--rc) 60%, white);
+  }
+  .bar-row .bv { font:600 13px/1 'JetBrains Mono',monospace; color:var(--ink); text-align:right; }
+  .bars:hover .bar-row:not(:hover) .bf { opacity:.45; }
+  .bar-row .bd {
+    position:absolute; right:0; bottom:calc(100% + 6px); z-index:2; white-space:nowrap; pointer-events:none;
+    font:500 10px/1 'JetBrains Mono',monospace; letter-spacing:.06em; color:var(--ink);
+    background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:7px 9px;
+    opacity:0; transform:translateY(3px); transition:opacity .15s, transform .15s;
+  }
+  .bar-row:hover .bd, .bar-row:focus-visible .bd { opacity:1; transform:none; }
+  .bar-row:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:4px; }
+  .rchart-src { margin:18px 0 0; font:400 11px/1.6 'JetBrains Mono',monospace; color:var(--ink-2); }
+  @media (prefers-reduced-motion: reduce) { .bar-row .bf { transition:none; } }
+  /* quote: camera subtitles */
+  .q-subs {
+    position:relative; margin:0; padding:32px 22px; text-align:center;
+    background:radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--ink) 6%, transparent), rgba(0,0,0,.35));
+    border-radius:4px;
+  }
+  .q-subs .vf { opacity:1; border-color:var(--quote-corner); width:16px; height:16px; }
+  .q-subs .vf.tl { top:8px; left:8px; } .q-subs .vf.tr { top:8px; right:8px; }
+  .q-subs .vf.bl { bottom:8px; left:8px; } .q-subs .vf.br { bottom:8px; right:8px; }
+  .q-subs p { margin:0; font-size:.98rem; line-height:2; font-weight:500; color:#fff; }
+  .q-subs p span { background:rgba(0,0,0,.62); padding:3px 6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
   .sources { margin:32px 0 0; font:400 11px/1.6 'JetBrains Mono',monospace; color:var(--ink-2); }
   .pn { display:flex; justify-content:space-between; gap:10px; margin-top:36px; padding-top:20px; border-top:1px solid var(--line); }
   .btn {
@@ -210,6 +258,7 @@
       <p class="eyebrow" id="rNum"></p>
       <h1 class="r-name" id="rName"></h1>
       <p class="r-countries" id="rCountries"></p>
+      <div id="rChart"></div>
       <div class="stats" id="rStats"></div>
       <div id="rSections"></div>
       <p class="sources" id="rSources"></p>
@@ -255,8 +304,26 @@ const REGIONS = [
     countryNames: 'Australia', ...placeholder() },
   { id: 'r3', name: 'Germany', color: 'var(--r3)', countries: ['276'],
     countryNames: 'Germany', ...placeholder() },
-  { id: 'r4', name: 'Central Asia', color: 'var(--r4)', countries: ['398', '417', '762', '795', '860'],
-    countryNames: 'Kazakhstan · Kyrgyzstan · Tajikistan · Turkmenistan · Uzbekistan', ...placeholder() },
+  { id: 'r4', name: 'Central Asia', color: 'var(--r4)', countries: ['860', '762', '417', '398'], // Uzbekistan, Tajikistan, Kyrgyzstan, Kazakhstan
+    countryNames: 'Uzbekistan · Tajikistan · Kyrgyzstan · Kazakhstan', ...placeholder(),
+    stats: [],
+    sections: [
+      { heading: 'History’s Impacts on Current Perspectives', body: '' },
+      { heading: 'An Uzbekistani Student’s Perspective',
+        quote: 'When you ask why we do not mind all these Chinese cameras, it is because we are used to living in plain sight. [...] This way of thinking stems from the Soviet times, where everything was communal. Even now, if someone tries to avoid being seen, they are immediately seen as suspicious, like they have something to hide.' },
+    ],
+    // chart: % of respondents with a positive view (very + somewhat positive)
+    chart: {
+      big: '80–92%',
+      headline: 'of the people surveyed in each of Uzbekistan, Tajikistan, Kyrgyzstan, and Kazakhstan expressed a positive viewpoint regarding camera-based surveillance in public for security purposes.',
+      bars: [
+        { label: 'Uzbekistan', value: 90, detail: '65% very + 25% somewhat positive' },
+        { label: 'Tajikistan', value: 80, detail: '68% very + 12% somewhat positive' },
+        { label: 'Kyrgyzstan', value: 92, detail: '63% very + 29% somewhat positive' },
+        { label: 'Kazakhstan', value: 90, detail: '62% very + 28% somewhat positive' },
+      ],
+      source: '% very or somewhat positive. Source: Central Asia Barometer (2022), Wave 11.',
+    } },
 ];
 
 /* ============================================================
@@ -283,6 +350,12 @@ const REGIONS = [
     chips.appendChild(b);
   });
 
+  // quote: styled like subtitles on camera footage
+  function quoteHTML(s) {
+    return `<figure class="q-subs"><i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
+        <p><span>“${esc(s.quote)}”</span></p></figure>`;
+  }
+
   function lines(n = 3) { return `<div class="lines">${'<span></span>'.repeat(n)}</div>`; }
   function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
@@ -295,9 +368,31 @@ const REGIONS = [
     $('rNum').textContent = `Region ${pad(i + 1)} / ${pad(REGIONS.length)}`;
     $('rName').textContent = r.name;
     $('rCountries').textContent = r.countryNames;
+    const c = r.chart, chartEl = $('rChart');
+    chartEl.innerHTML = !c ? '' : `
+      <figure class="rchart">
+        <span class="rchart-big">${esc(c.big)}</span>
+        <p class="rchart-head">${esc(c.headline)}</p>
+        ${c.question ? `<p class="rchart-q">${esc(c.question)}</p>` : ''}
+        <div class="bars">
+          ${c.bars.map(b => `<div class="bar-row" tabindex="0" aria-label="${esc(b.label)}: ${b.value}% positive. ${esc(b.detail || '')}">
+              <span class="bl">${esc(b.label)}</span>
+              <span class="bt"><span class="bf" data-w="${b.value}"></span></span>
+              <span class="bv">${b.value}%</span>
+              ${b.detail ? `<span class="bd">${esc(b.detail)}</span>` : ''}
+            </div>`).join('')}
+        </div>
+        <figcaption class="rchart-src">${esc(c.source)}</figcaption>
+      </figure>`;
+    chartEl.querySelectorAll('.bf').forEach((f, i) => f.style.setProperty('--rc', `var(--c${(i % 4) + 1})`));
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      chartEl.querySelectorAll('.bf').forEach(f => { f.style.width = f.dataset.w + '%'; })));
+    $('rStats').hidden = !r.stats.length;
     $('rStats').innerHTML = r.stats.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
     $('rSections').innerHTML = r.sections.map(s =>
-      `<section class="r-section"><h2>${esc(s.heading)}</h2>${s.body ? `<p>${esc(s.body)}</p>` : lines()}</section>`).join('');
+      `<section class="r-section"><h2>${esc(s.heading)}</h2>${
+        s.quote ? quoteHTML(s)
+        : s.body ? `<p>${esc(s.body)}</p>` : lines()}</section>`).join('');
     $('rSources').textContent = r.sources || 'Sources: placeholder citation goes here.';
   }
 
