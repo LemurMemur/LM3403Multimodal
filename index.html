@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro Style Drafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- THEMES ---------- */
+  body[data-theme="night"] {
+    --bg:#060807; --bg-2:#0b0f0d; --ink:#e7ece8; --ink-2:#8f9a93; --dim:#121714; --line:#222b26;
+    --accent:#9dffbf; --alert:#ff3d3d; --hud-line:rgba(231,236,232,.35);
+    --hero-bg:radial-gradient(ellipse 80% 60% at 55% 45%, #0e1411 0%, #060807 70%);
+    --cone:#cfffe0; --cone-a:.30; --cone-b:.07; --cone-lock:#ff5a5a; --blend:screen;
+    --cam-body:#cfd5d1; --cam-hood:#eef1ee; --cam-dark:#262c29; --cam-mount:#7d8680; --cam-stroke:none; --lens:#0b0f0d;
+    --title-font:'Space Grotesk',system-ui,sans-serif; --title-weight:700; --title-case:uppercase; --title-track:-.035em;
+    --title-size:clamp(3rem,10.5vw,8.5rem); --lit-glow:0 0 28px rgba(157,255,191,.28);
+    --sub-font:'JetBrains Mono',ui-monospace,monospace;
+    --scan:.035; --vig:.7; --radius:0; --radius-card:0; --card-bg:transparent;
+    --btn-bg:var(--ink); --btn-ink:#060807; --btn-hover:#9dffbf;
+  }
+  body[data-theme="thermal"] {
+    --bg:#0a0420; --bg-2:#10072c; --ink:#fff3e6; --ink-2:#b59cc9; --dim:#1b0f3a; --line:#2e1b55;
+    --accent:#ffb21f; --alert:#ff2d6f; --hud-line:rgba(255,178,31,.5);
+    --hero-bg:radial-gradient(ellipse 80% 70% at 55% 50%, #1f0b4a 0%, #0a0420 65%);
+    --cone:#ff8a1f; --cone-a:.45; --cone-b:.10; --cone-lock:#ff2d6f; --blend:screen;
+    --cam-body:#ff7a1a; --cam-hood:#ffd23f; --cam-dark:#2a0c4a; --cam-mount:#8a3bd1; --cam-stroke:none; --lens:#2a0c4a;
+    --title-font:'Archivo Black',system-ui,sans-serif; --title-weight:400; --title-case:uppercase; --title-track:-.01em;
+    --title-size:clamp(2.8rem,9.5vw,7.6rem); --lit-glow:none;
+    --sub-font:'JetBrains Mono',ui-monospace,monospace;
+    --scan:.025; --vig:.6; --radius:999px; --radius-card:18px; --card-bg:rgba(255,255,255,.02);
+    --btn-bg:linear-gradient(100deg,#ffb21f,#ff2d6f); --btn-ink:#16052e; --btn-hover:linear-gradient(100deg,#ffe45c,#ff6a3d);
+  }
+
+  /* ---------- BASE ---------- */
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; transition:background .4s, color .4s;
+  }
+  .mono { font-family:'JetBrains Mono',ui-monospace,monospace; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position:relative; height:100svh; min-height:580px; overflow:hidden;
+    display:grid; place-items:center; background:var(--hero-bg);
+  }
+  .hero::before {
+    content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,var(--vig)) 100%);
+  }
+  .hero::after {
+    content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,var(--scan)) 0 1px, transparent 1px 3px);
+  }
+  .scene { position:absolute; inset:0; width:100%; height:100%; z-index:1; mix-blend-mode:var(--blend); }
+
+  /* cone */
+  .s0 { stop-color:var(--cone); stop-opacity:var(--cone-a); transition:stop-color .5s; }
+  .s1 { stop-color:var(--cone); stop-opacity:var(--cone-b); transition:stop-color .5s; }
+  .s2 { stop-color:var(--cone); stop-opacity:0; transition:stop-color .5s; }
+  .locked .s0, .locked .s1, .locked .s2 { stop-color:var(--cone-lock); }
+  .cone-edge { fill:none; stroke:var(--cone); stroke-opacity:.35; stroke-width:1; transition:stroke .5s; }
+  .locked .cone-edge { stroke:var(--cone-lock); }
+
+  /* camera */
+  .cam-body { fill:var(--cam-body); stroke:var(--cam-stroke); stroke-width:2; }
+  .cam-hood { fill:var(--cam-hood); stroke:var(--cam-stroke); stroke-width:2; stroke-linejoin:round; }
+  .cam-arm, .cam-mount { fill:var(--cam-mount); }
+  .cam-joint { fill:var(--cam-dark); stroke:var(--cam-mount); stroke-width:3; }
+  .cam-ring { fill:var(--cam-dark); }
+  .cam-lens { fill:var(--lens); stroke:var(--cam-mount); stroke-width:1.5; }
+  .cam-detail { fill:none; stroke:var(--cam-dark); stroke-width:1.5; opacity:.35; }
+  .cam-led { fill:var(--alert); animation:blink 1.2s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:.15; } }
+
+  /* title */
+  .hero-content { position:relative; z-index:2; text-align:center; padding:0 20px; max-width:1100px; }
+  .title-wrap { position:relative; display:inline-block; }
+  .title {
+    margin:0; font-family:var(--title-font); font-weight:var(--title-weight);
+    text-transform:var(--title-case); letter-spacing:var(--title-track);
+    font-size:var(--title-size); line-height:.92; color:var(--dim);
+  }
+  .title.title-lit {
+    position:absolute; inset:0; color:var(--ink); text-shadow:var(--lit-glow);
+    pointer-events:none; user-select:none;
+  }
+  body[data-theme="thermal"] .title.title-lit {
+    background:linear-gradient(100deg,#ffe45c 0%,#ff8a1f 45%,#ff2d6f 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .locked .title-lit { animation:flicker .55s steps(1) both; }
+  @keyframes flicker { 0%{opacity:.2} 15%{opacity:1} 30%{opacity:.35} 45%{opacity:1} 60%{opacity:.6} 75%,100%{opacity:1} }
+
+  /* bounding box */
+  .bbox {
+    position:absolute; inset:-20px -28px; pointer-events:none;
+    opacity:0; transform:scale(1.22);
+    transition:opacity .25s, transform .45s cubic-bezier(.2,.9,.25,1.2);
+  }
+  .locked .bbox { opacity:1; transform:none; }
+  .bbox .c { position:absolute; width:26px; height:26px; border:0 solid var(--alert); }
+  .bbox .c.tl { top:0; left:0; border-top-width:2px; border-left-width:2px; }
+  .bbox .c.tr { top:0; right:0; border-top-width:2px; border-right-width:2px; }
+  .bbox .c.bl { bottom:0; left:0; border-bottom-width:2px; border-left-width:2px; }
+  .bbox .c.br { bottom:0; right:0; border-bottom-width:2px; border-right-width:2px; }
+  .bbox-label {
+    position:absolute; left:0; bottom:calc(100% + 8px);
+    font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:.14em;
+    background:var(--alert); color:#fff; padding:5px 7px; white-space:nowrap;
+  }
+
+  /* subtitle + buttons */
+  .subtitle {
+    font-family:var(--sub-font); font-size:clamp(.85rem,1.6vw,1rem); line-height:1.6;
+    color:var(--ink-2); max-width:52ch; margin:34px auto 0;
+  }
+  .subtitle span { opacity:0; transition:opacity .08s; }
+  .subtitle span.on { opacity:1; }
+  .cta {
+    display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:36px;
+    opacity:0; transform:translateY(10px); transition:opacity .6s, transform .6s; pointer-events:none;
+  }
+  .done .cta { opacity:1; transform:none; pointer-events:auto; }
+  .btn {
+    font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase;
+    text-decoration:none; padding:16px 22px; border:1px solid var(--line); color:var(--ink);
+    border-radius:var(--radius); transition:background .2s, border-color .2s, color .2s;
+  }
+  .btn-primary { background:var(--btn-bg); color:var(--btn-ink); border-color:transparent; }
+  .btn-primary:hover { background:var(--btn-hover); }
+  .btn-ghost:hover { border-color:var(--ink); }
+  .btn:focus-visible, .switcher button:focus-visible, .card:focus-visible, .replay:focus-visible {
+    outline:2px solid var(--accent); outline-offset:3px;
+  }
+
+  /* HUD */
+  .hud {
+    position:absolute; inset:0; z-index:3; pointer-events:none;
+    font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2);
+  }
+  .vf { position:absolute; width:30px; height:30px; border:0 solid var(--hud-line); }
+  .vf.tl { top:20px; left:20px; border-top-width:1px; border-left-width:1px; }
+  .vf.tr { top:20px; right:20px; border-top-width:1px; border-right-width:1px; }
+  .vf.bl { bottom:20px; left:20px; border-bottom-width:1px; border-left-width:1px; }
+  .vf.br { bottom:20px; right:20px; border-bottom-width:1px; border-right-width:1px; }
+  .hud-tr { position:absolute; top:34px; right:44px; display:flex; align-items:center; gap:8px; }
+  .hud-bl { position:absolute; bottom:34px; left:44px; }
+  .hud-br { position:absolute; bottom:34px; right:44px; }
+  .rec { width:8px; height:8px; border-radius:50%; background:var(--alert); animation:blink 1.2s steps(1) infinite; }
+  .skip-hint {
+    position:absolute; z-index:3; bottom:84px; left:50%; transform:translateX(-50%);
+    font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.14em; color:var(--ink-2);
+    opacity:.7; transition:opacity .3s; white-space:nowrap;
+  }
+  .locked .skip-hint { opacity:0; }
+  .replay {
+    position:absolute; z-index:5; top:58px; right:40px; background:none; border:0; cursor:pointer;
+    font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.14em; color:var(--ink-2);
+    padding:4px; opacity:0; pointer-events:none; transition:opacity .4s, color .2s;
+  }
+  .replay:hover { color:var(--ink); }
+  .done .replay { opacity:1; pointer-events:auto; }
+
+  /* ---------- LEARN MORE (template) ---------- */
+  .learn { background:var(--bg-2); border-top:1px solid var(--line); padding:110px 20px 150px; transition:background .4s; }
+  .container { max-width:1080px; margin:0 auto; }
+  .eyebrow {
+    font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 18px;
+  }
+  .learn h2 {
+    font-family:var(--title-font); font-weight:var(--title-weight); text-transform:var(--title-case);
+    letter-spacing:var(--title-track); font-size:clamp(2.2rem,5.5vw,3.6rem); line-height:1; margin:0 0 32px;
+  }
+  .lines { display:grid; gap:12px; max-width:640px; margin-bottom:56px; }
+  .lines span { display:block; height:10px; border-radius:2px; background:var(--line); }
+  .lines span:nth-child(2) { width:94%; } .lines span:nth-child(3) { width:86%; } .lines span:nth-child(4) { width:58%; }
+  .regions { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .card {
+    display:flex; flex-direction:column; gap:14px; min-height:210px; padding:20px;
+    border:1px solid var(--line); border-radius:var(--radius-card); background:var(--card-bg);
+    text-decoration:none; color:var(--ink); transition:border-color .2s, transform .2s;
+  }
+  .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .card .num { font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.16em; color:var(--accent); }
+  .card .rname {
+    font-family:var(--title-font); font-weight:var(--title-weight); text-transform:var(--title-case);
+    letter-spacing:var(--title-track); font-size:1.6rem; line-height:1;
+  }
+  .card .lines { margin:auto 0 0; gap:8px; }
+  .card .lines span { height:7px; }
+
+  /* ---------- STYLE SWITCHER (draft only) ---------- */
+  .switcher {
+    position:fixed; z-index:50; bottom:16px; left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:4px; padding:5px;
+    background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(10px);
+    border:1px solid var(--line); border-radius:999px;
+    font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.1em; white-space:nowrap;
+  }
+  .switcher .label { padding:0 8px 0 10px; color:var(--ink-2); }
+  .switcher button {
+    font:inherit; letter-spacing:inherit; background:none; border:0; color:var(--ink-2);
+    padding:9px 12px; border-radius:999px; cursor:pointer;
+  }
+  .switcher button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+
+  @media (max-width:900px) { .regions { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px) {
+    .hud-tr { top:28px; right:30px; }
+    .hud-bl, .hud-br { display:none; }
+    .vf.tl, .vf.bl { left:12px; } .vf.tr, .vf.br { right:12px; }
+    .vf.tl, .vf.tr { top:12px; } .vf.bl, .vf.br { bottom:12px; }
+    .replay { top:46px; right:26px; }
+    .bbox { inset:-12px -14px; }
+    .switcher .label { display:none; }
+    .switcher button { padding:9px 10px; }
+  }
+  @media (max-width:520px) { .regions { grid-template-columns:1fr; } }
+</style>
+</head>
+<body data-theme="thermal">
+
+<div class="switcher" role="group" aria-label="Style draft">
+  <span class="label">STYLE</span>
+  <button data-set="thermal" aria-pressed="true">A · Thermal</button>
+  <button data-set="night" aria-pressed="false">B · Night CCTV</button>
+</div>
+
+<section class="hero" id="hero">
+  <svg class="scene" id="scene" aria-hidden="true">
+    <defs>
+      <radialGradient id="coneGrad" gradientUnits="userSpaceOnUse">
+        <stop offset="0" class="s0"/><stop offset=".5" class="s1"/><stop offset="1" class="s2"/>
+      </radialGradient>
+    </defs>
+    <path id="cone" fill="url(#coneGrad)"/>
+    <path id="coneEdge" class="cone-edge"/>
+    <g id="rig">
+      <rect id="mountArm" class="cam-mount" x="-5" width="10"/>
+      <g id="head">
+        <rect class="cam-arm" x="-3" y="-5" width="20" height="10" rx="2"/>
+        <rect class="cam-body" x="14" y="-17" width="72" height="34" rx="5"/>
+        <path class="cam-hood" d="M8 -25 H98 L103 -17 H8 Z"/>
+        <path class="cam-detail" d="M44 -11 V11 M52 -11 V11 M60 -11 V11"/>
+        <rect class="cam-ring" x="84" y="-14" width="11" height="28" rx="2"/>
+        <ellipse class="cam-lens" cx="96" cy="0" rx="3.5" ry="10"/>
+        <circle class="cam-led" cx="26" cy="-7" r="2.6"/>
+      </g>
+      <circle class="cam-joint" r="9"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <div class="title-wrap" id="titleWrap">
+      <div class="bbox" aria-hidden="true">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <span class="bbox-label">SUBJECT ACQUIRED</span>
+      </div>
+      <h1 class="title" id="title">Headline<br>Goes Here</h1>
+      <div class="title title-lit" id="titleLit" aria-hidden="true">Headline<br>Goes Here</div>
+    </div>
+    <p class="subtitle" id="subtitle">Subheadline placeholder. One or two lines introducing the project and inviting the visitor to take the survey.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="survey.html">Take the Survey</a>
+      <a class="btn btn-ghost" href="#learn">Learn More</a>
+    </div>
+  </div>
+
+  <div class="hud" aria-hidden="true">
+    <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
+    <div class="hud-tr"><span class="rec"></span>REC&nbsp;&nbsp;<span id="clock"></span></div>
+    <div class="hud-bl">CAM_01 · <span id="status">SCANNING</span></div>
+    <div class="hud-br">PAN <span id="pan">000.0</span>°</div>
+  </div>
+  <div class="skip-hint" aria-hidden="true">click anywhere to skip</div>
+  <button class="replay" id="replay">↻ replay</button>
+</section>
+
+<section class="learn" id="learn">
+  <div class="container">
+    <p class="eyebrow">Section label</p>
+    <h2>Section Heading</h2>
+    <div class="lines"><span></span><span></span><span></span><span></span></div>
+    <div class="regions">
+      <a class="card" href="#"><span class="num">01</span><span class="rname">Region One</span><span class="lines"><span></span><span></span><span></span></span></a>
+      <a class="card" href="#"><span class="num">02</span><span class="rname">Region Two</span><span class="lines"><span></span><span></span><span></span></span></a>
+      <a class="card" href="#"><span class="num">03</span><span class="rname">Region Three</span><span class="lines"><span></span><span></span><span></span></span></a>
+      <a class="card" href="#"><span class="num">04</span><span class="rname">Region Four</span><span class="lines"><span></span><span></span><span></span></span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const hero = $('hero'), scene = $('scene'), cone = $('cone'), edge = $('coneEdge'), grad = $('coneGrad');
+  const rig = $('rig'), head = $('head'), arm = $('mountArm'), wrap = $('titleWrap'), lit = $('titleLit');
+  const sub = $('subtitle'), panEl = $('pan'), statusEl = $('status'), replay = $('replay');
+  const HALF = 12 * Math.PI / 180, LENS = 98;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, px, py, s, R, target = 30, tl = 0, tt = 0, angle = 80, locked = false, raf = 0, timers = [];
+
+  // split subtitle into characters for the typewriter reveal
+  sub.setAttribute('aria-label', sub.textContent);
+  const chars = [...sub.textContent].map(ch => {
+    const sp = document.createElement('span'); sp.textContent = ch; sp.setAttribute('aria-hidden', 'true'); return sp;
+  });
+  sub.textContent = ''; chars.forEach(c => sub.appendChild(c));
+
+  const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+  function layout() {
+    const r = hero.getBoundingClientRect();
+    W = r.width; H = r.height;
+    scene.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const small = W < 640;
+    s = small ? 0.6 : 1;
+    px = small ? 52 : Math.max(80, W * 0.09);
+    py = small ? 58 : 84;
+    rig.setAttribute('transform', `translate(${px} ${py}) scale(${s})`);
+    arm.setAttribute('y', -py / s); arm.setAttribute('height', py / s);
+    R = Math.hypot(W, H) * 1.5;
+    const t = wrap.getBoundingClientRect();
+    tl = t.left - r.left; tt = t.top - r.top;
+    target = Math.atan2(tt + t.height / 2 - py, tl + t.width / 2 - px) * 180 / Math.PI;
+  }
+
+  function draw(deg) {
+    angle = deg;
+    const a = deg * Math.PI / 180;
+    head.setAttribute('transform', `rotate(${deg})`);
+    const lx = px + Math.cos(a) * LENS * s, ly = py + Math.sin(a) * LENS * s;
+    const x1 = lx + Math.cos(a - HALF) * R, y1 = ly + Math.sin(a - HALF) * R;
+    const x2 = lx + Math.cos(a + HALF) * R, y2 = ly + Math.sin(a + HALF) * R;
+    cone.setAttribute('d', `M${lx} ${ly}L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z`);
+    edge.setAttribute('d', `M${x1} ${y1}L${lx} ${ly}L${x2} ${y2}`);
+    grad.setAttribute('cx', lx); grad.setAttribute('cy', ly); grad.setAttribute('r', R * 0.6);
+    if (!locked) lit.style.clipPath =
+      `polygon(${lx - tl}px ${ly - tt}px, ${x1 - tl}px ${y1 - tt}px, ${x2 - tl}px ${y2 - tt}px)`;
+    panEl.textContent = deg.toFixed(1).padStart(5, '0');
+  }
+
+  function clearAll() { cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; }
+
+  function run() {
+    clearAll();
+    locked = false;
+    hero.classList.remove('locked', 'done');
+    chars.forEach(c => c.classList.remove('on'));
+    statusEl.textContent = 'SCANNING';
+    layout();
+    if (reduce) { lock(true); return; }
+    const t = target, c = v => Math.max(-8, Math.min(98, v));
+    const steps = [
+      { to: c(t + 40) },
+      { to: c(t - 24), dur: 1500, hold: 350 },
+      { to: c(t + 22), dur: 1350, hold: 300 },
+      { to: c(t - 8),  dur: 850,  hold: 120 },
+      { to: t,         dur: 600 }
+    ];
+    let i = 0, from = steps[0].to, seg = performance.now() + 450;
+    draw(from);
+    const frame = now => {
+      const st = steps[i + 1];
+      if (!st) { lock(); return; }
+      const p = (now - seg) / st.dur;
+      if (p < 1) draw(from + (st.to - from) * ease(Math.max(0, p)));
+      else {
+        draw(st.to);
+        if (now - seg >= st.dur + (st.hold || 0)) { seg += st.dur + (st.hold || 0); from = st.to; i++; }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  }
+
+  function lock(instant) {
+    clearAll();
+    locked = true;
+    draw(target);
+    lit.style.clipPath = 'none';
+    hero.classList.add('locked');
+    statusEl.textContent = 'LOCKED';
+    if (instant) { chars.forEach(c => c.classList.add('on')); hero.classList.add('done'); return; }
+    const start = 650, step = Math.max(8, Math.min(22, 1400 / chars.length));
+    chars.forEach((c, k) => timers.push(setTimeout(() => c.classList.add('on'), start + k * step)));
+    timers.push(setTimeout(() => hero.classList.add('done'), start + chars.length * step + 150));
+  }
+
+  // skip on click / key
+  hero.addEventListener('pointerdown', e => {
+    if (e.target.closest('a, button')) return;
+    if (!hero.classList.contains('done')) lock(true);
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'Tab') return;
+    if (!hero.classList.contains('done')) lock(true);
+  });
+  replay.addEventListener('click', run);
+
+  let rt;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { layout(); draw(locked ? target : angle); if (locked) lit.style.clipPath = 'none'; }, 100);
+  });
+
+  // clock
+  const clock = $('clock');
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = new Date();
+    clock.textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  };
+  tick(); setInterval(tick, 1000);
+
+  // style switcher (draft only)
+  const buttons = document.querySelectorAll('.switcher button');
+  function setTheme(name) {
+    document.body.dataset.theme = name;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === name)));
+    try { localStorage.setItem('introTheme', name); } catch (e) {}
+    requestAnimationFrame(() => document.fonts.ready.then(run));
+  }
+  buttons.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.set)));
+  let saved = 'thermal';
+  try { saved = localStorage.getItem('introTheme') || 'thermal'; } catch (e) {}
+  setTheme(['thermal', 'night'].includes(saved) ? saved : 'thermal');
+})();
+</script>
+</body>
+</html>
