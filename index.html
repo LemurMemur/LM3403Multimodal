@@ -174,7 +174,38 @@
     font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase;
     color:var(--accent); margin:0 0 18px;
   }
-  .learn h2 {
+  /* ---------- WHY THIS MATTERS ---------- */
+  .why {
+    min-height:100svh; display:flex; align-items:center;
+    background:var(--bg); border-top:1px solid var(--line); padding:100px 20px; transition:background .4s;
+  }
+  .why > .container { width:100%; }
+  .why-lead {
+    max-width:30ch; margin:0; font-size:clamp(1.4rem,2.8vw,2.1rem); line-height:1.35; color:var(--ink);
+  }
+  .flag {
+    position:relative; margin:64px 0 56px; padding:40px clamp(22px,4vw,48px) 36px;
+    background:color-mix(in srgb, var(--alert) 6%, transparent);
+  }
+  .flag .c { position:absolute; width:26px; height:26px; border:0 solid var(--alert); }
+  .flag .c.tl { top:0; left:0; border-top-width:2px; border-left-width:2px; }
+  .flag .c.tr { top:0; right:0; border-top-width:2px; border-right-width:2px; }
+  .flag .c.bl { bottom:0; left:0; border-bottom-width:2px; border-left-width:2px; }
+  .flag .c.br { bottom:0; right:0; border-bottom-width:2px; border-right-width:2px; }
+  .flag-label {
+    position:absolute; left:0; bottom:calc(100% + 8px);
+    font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:.14em;
+    background:var(--alert); color:var(--alert-ink); padding:5px 7px; white-space:nowrap;
+  }
+  .flag p {
+    margin:0; font-family:'Space Grotesk',system-ui,sans-serif; font-weight:500; letter-spacing:-.01em;
+    font-size:clamp(1.3rem,2.6vw,1.9rem); line-height:1.35; color:var(--ink);
+  }
+  .why-research .num { font:500 12px/1 'JetBrains Mono',monospace; letter-spacing:.16em; color:var(--accent); }
+  .why-research p { max-width:44ch; margin:14px 0 0; font-size:clamp(1.15rem,2vw,1.45rem); line-height:1.5; color:var(--ink-2); }
+  .why-research b { font-weight:600; color:var(--ink); }
+
+  .why h2, .learn h2 {
     font-family:var(--title-font); font-weight:var(--title-weight); text-transform:var(--title-case);
     letter-spacing:var(--title-track); font-size:clamp(2.2rem,5.5vw,3.6rem); line-height:1; margin:0 0 32px;
   }
@@ -230,6 +261,7 @@
     .switcher button { padding:9px 10px; }
   }
   @media (max-width:520px) { .regions { grid-template-columns:1fr; } }
+  @media (max-width:720px) { .why { padding:90px 20px; } }
 </style>
 </head>
 <body data-theme="thermal">
@@ -276,7 +308,7 @@
     <p class="subtitle" id="subtitle">Exploring different perspectives and opinions about surveillance technology across the world</p>
     <div class="cta">
       <a class="btn btn-primary" href="survey.html">Take the Survey</a>
-      <a class="btn btn-ghost" href="#learn">Learn More</a>
+      <a class="btn btn-ghost" href="#why">Learn More</a>
     </div>
   </div>
 
@@ -288,6 +320,22 @@
   </div>
   <div class="skip-hint" aria-hidden="true">click anywhere to skip</div>
   <button class="replay" id="replay">↻ replay</button>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <h2>Why This Matters</h2>
+    <p class="why-lead">Camera surveillance is spreading worldwide, and computer vision can now analyze and identify members of the public.</p>
+    <figure class="flag">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <span class="flag-label">THE PROBLEM</span>
+      <p>Governments and companies are adopting these systems quickly, but civilians are not always consulted, even though it’s their data being collected.</p>
+    </figure>
+    <div class="why-research">
+      <span class="num">OUR RESEARCH</span>
+      <p>We compare how people in <b>the United States</b>, <b>Australia</b>, <b>Germany</b>, and <b>Central Asia</b> view camera surveillance, so governments can learn from each other and better reflect their citizens’ concerns.</p>
+    </div>
+  </div>
 </section>
 
 <section class="learn" id="learn">
