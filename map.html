@@ -137,6 +137,8 @@
   .stat span { display:block; margin-top:8px; font:500 10px/1.3 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); }
   .r-section h2 { margin:32px 0 12px; font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
   .r-section p { margin:0; line-height:1.65; color:var(--ink); }
+  .r-section ul { margin:0; padding-left:1.2em; display:grid; gap:10px; line-height:1.65; color:var(--ink); }
+  .r-section li::marker { color:var(--accent); }
   .lines { display:grid; gap:10px; }
   .lines span { display:block; height:9px; border-radius:2px; background:var(--line); }
   .lines span:nth-child(2) { width:93%; } .lines span:nth-child(3) { width:70%; }
@@ -171,7 +173,6 @@
   }
   .bar-row:hover .bd, .bar-row:focus-visible .bd { opacity:1; transform:none; }
   .bar-row:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:4px; }
-  .rchart-src { margin:18px 0 0; font:400 11px/1.6 'JetBrains Mono',monospace; color:var(--ink-2); }
   @media (prefers-reduced-motion: reduce) { .bar-row .bf { transition:none; } }
   /* quote: camera subtitles */
   .q-subs {
@@ -184,7 +185,6 @@
   .q-subs .vf.bl { bottom:8px; left:8px; } .q-subs .vf.br { bottom:8px; right:8px; }
   .q-subs p { margin:0; font-size:.98rem; line-height:2; font-weight:500; color:#fff; }
   .q-subs p span { background:rgba(0,0,0,.62); padding:3px 6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
-  .sources { margin:32px 0 0; font:400 11px/1.6 'JetBrains Mono',monospace; color:var(--ink-2); }
   .pn { display:flex; justify-content:space-between; gap:10px; margin-top:36px; padding-top:20px; border-top:1px solid var(--line); }
   .btn {
     font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase;
@@ -261,7 +261,6 @@
       <div id="rChart"></div>
       <div class="stats" id="rStats"></div>
       <div id="rSections"></div>
-      <p class="sources" id="rSources"></p>
       <div class="pn">
         <button class="btn" id="prev">← Prev</button>
         <button class="btn" id="nextR">Next →</button>
@@ -281,7 +280,7 @@
    REGION CONTENT — edit this block to fill in the research.
    - id must match the survey's region ids (r1–r4).
    - countries: ISO 3166 numeric country codes drawn on the map.
-   - stats / sections / sources: leave text '' to show a placeholder.
+   - stats / sections: leave text '' to show a placeholder.
    ============================================================ */
 const placeholder = () => ({
   stats: [
@@ -294,7 +293,6 @@ const placeholder = () => ({
     { heading: 'Section heading', body: '' },
     { heading: 'Section heading', body: '' },
   ],
-  sources: '',
 });
 
 const REGIONS = [
@@ -308,9 +306,13 @@ const REGIONS = [
     countryNames: 'Uzbekistan · Tajikistan · Kyrgyzstan · Kazakhstan', ...placeholder(),
     stats: [],
     sections: [
-      { heading: 'History’s Impacts on Current Perspectives', body: '' },
-      { heading: 'An Uzbekistani Student’s Perspective',
-        quote: 'When you ask why we do not mind all these Chinese cameras, it is because we are used to living in plain sight. [...] This way of thinking stems from the Soviet times, where everything was communal. Even now, if someone tries to avoid being seen, they are immediately seen as suspicious, like they have something to hide.' },
+      { heading: 'History’s Impacts on Current Perspectives', bullets: [
+        'Since the Soviet era, communal living and diminished amounts of privacy were normalized within this region.',
+        'Thus, being frequently monitored became a typical part of everyday life.',
+        'A common perspective is valuing security and being willing to forego significant amounts of privacy for this end.',
+      ] },
+      { heading: 'A Student in Uzbekistan’s Perspective',
+        quote: 'When you ask why we do not mind all these Chinese cameras, it is because we are used to living in plain sight. For example, in our university dormitory, everyone keeps their doors open—it is just how we have always lived. If someone closes their door, people start wondering, ‘What are they hiding? Are they doing something illegal?’ This way of thinking stems from the Soviet times, where everything was communal. Even now, if someone tries to avoid being seen, they are immediately seen as suspicious, like they have something to hide. So, Chinese surveillance cameras do not feel intrusive to us; they feel normal.' },
     ],
     // chart: % of respondents with a positive view (very + somewhat positive)
     chart: {
@@ -322,7 +324,6 @@ const REGIONS = [
         { label: 'Kyrgyzstan', value: 92, detail: '63% very + 29% somewhat positive' },
         { label: 'Kazakhstan', value: 90, detail: '62% very + 28% somewhat positive' },
       ],
-      source: '% very or somewhat positive. Source: Central Asia Barometer (2022), Wave 11.',
     } },
 ];
 
@@ -382,7 +383,6 @@ const REGIONS = [
               ${b.detail ? `<span class="bd">${esc(b.detail)}</span>` : ''}
             </div>`).join('')}
         </div>
-        <figcaption class="rchart-src">${esc(c.source)}</figcaption>
       </figure>`;
     chartEl.querySelectorAll('.bf').forEach((f, i) => f.style.setProperty('--rc', `var(--c${(i % 4) + 1})`));
     requestAnimationFrame(() => requestAnimationFrame(() =>
@@ -392,8 +392,8 @@ const REGIONS = [
     $('rSections').innerHTML = r.sections.map(s =>
       `<section class="r-section"><h2>${esc(s.heading)}</h2>${
         s.quote ? quoteHTML(s)
+        : s.bullets ? `<ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`
         : s.body ? `<p>${esc(s.body)}</p>` : lines()}</section>`).join('');
-    $('rSources').textContent = r.sources || 'Sources: placeholder citation goes here.';
   }
 
   /* ----- globe drawing ----- */
