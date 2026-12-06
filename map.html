@@ -338,7 +338,24 @@ const REGIONS = [
         quote: 'Pervasive gun violence in schools combined with perceived vulnerability of children may have created heightened awareness among U.S. survey participants.' },
     ] },
   { id: 'r2', name: 'Australia', color: 'var(--r2)', countries: ['36'],
-    countryNames: 'Australia', ...placeholder() },
+    countryNames: 'Australia',
+    stats: [],
+    sections: [
+      { heading: 'Historical Impact on Modern Perspectives', bullets: [
+        'During the COVID-19 pandemic, police use of public health check-in data for criminal investigations drew public criticism and prompted state legislation restricting access to the records.',
+        'The Optus and Medibank data breaches exposed gaps in how companies protected personal records, adding to concerns about the security of collected data.',
+        'These events help explain why control over personal data matters in debates over plans to use driver’s licence photos in a national facial recognition database.',
+      ] },
+      { heading: 'Australian Views on Surveillance',
+        quote: 'In a 2021 survey, Australians who trusted institutions more were generally more open to surveillance. The possibility of being identified raised concerns, and respondents wanted more say over what happened to their personal information. The study reports that ‘The vast majority of respondents expressed a strong desire to have the power to opt out of surveillance involving image capture.’' },
+    ],
+    chart: {
+      big: '79.9%',
+      headline: 'of Australian respondents wanted more control over CCTV data collection or the ability to opt out.',
+      bars: [
+        { label: 'Australia', value: 79.9, detail: '79.9% wanted more control or a way to opt out (Shanley et al., 2023)' },
+      ],
+    } },
   { id: 'r3', name: 'Germany', color: 'var(--r3)', countries: ['276'],
     countryNames: 'Germany',
     stats: [],
