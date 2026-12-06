@@ -301,7 +301,24 @@ const REGIONS = [
   { id: 'r2', name: 'Australia', color: 'var(--r2)', countries: ['36'],
     countryNames: 'Australia', ...placeholder() },
   { id: 'r3', name: 'Germany', color: 'var(--r3)', countries: ['276'],
-    countryNames: 'Germany', ...placeholder() },
+    countryNames: 'Germany',
+    stats: [],
+    sections: [
+      { heading: 'Historical Impact on Modern Perspectives', bullets: [
+        'Extreme surveillance under Nazi Germany and the German Democratic Republic led to stronger modern pushback toward centralized monitoring.',
+        'To prevent future abuses of power, Germany rebalanced its domestic intelligence away from police systems by spreading authority across federal and independent state agencies.',
+        'Extensive safeguards now restrict state surveillance, leading to a divided public that remains hesitant to adopt new monitoring technologies.',
+      ] },
+      { heading: 'Researcher Summary: German Privacy Sentiment',
+        quote: 'The majority of the German population opposes data collection on citizens by the government and values the protection of privacy rights. For these reasons, it can be expected that Germans are highly likely to respond sensitively towards changes in policies related to surveillance.' },
+    ],
+    chart: {
+      big: '54%',
+      headline: 'of Germans surveyed supported adopting increased camera surveillance, reflecting a divided public compared to the 80–92% approval in Central Asia.',
+      bars: [
+        { label: 'Germany', value: 54, detail: '54% in favor of adopting new surveillance measures (Ziller & Helbling, 2021)' },
+      ],
+    } },
   { id: 'r4', name: 'Central Asia', color: 'var(--r4)', countries: ['860', '762', '417', '398'], // Uzbekistan, Tajikistan, Kyrgyzstan, Kazakhstan
     countryNames: 'Uzbekistan · Tajikistan · Kyrgyzstan · Kazakhstan', ...placeholder(),
     stats: [],
