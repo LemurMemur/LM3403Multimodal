@@ -174,6 +174,69 @@
     font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase;
     color:var(--accent); margin:0 0 18px;
   }
+  /* ---------- EVOLUTION OF SURVEILLANCE ---------- */
+  .evolution {
+    background:var(--bg-2); border-top:1px solid var(--line);
+    padding:104px 20px; transition:background .4s;
+  }
+  .evolution h2 {
+    font-family:var(--title-font); font-weight:var(--title-weight); text-transform:var(--title-case);
+    letter-spacing:var(--title-track); font-size:clamp(2.2rem,5.5vw,3.6rem); line-height:1; margin:0 0 24px;
+  }
+  .evo-lead {
+    max-width:58ch; margin:0 0 44px; font-size:clamp(1.1rem,2vw,1.35rem);
+    line-height:1.6; color:var(--ink-2);
+  }
+  .evo-stats {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:44px;
+  }
+  .evo-stat {
+    padding:22px 20px; border:1px solid var(--line); border-radius:var(--radius-card);
+    background:var(--card-bg);
+  }
+  .evo-stat b {
+    display:block; font-family:var(--title-font); font-weight:var(--title-weight);
+    font-size:clamp(1.8rem,3.4vw,2.5rem); line-height:1; color:var(--accent);
+  }
+  .evo-stat span {
+    display:block; margin-top:10px; font:500 11px/1.45 'JetBrains Mono',monospace;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2);
+  }
+  .evo-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+  }
+  .evo-card {
+    padding:24px 22px; border:1px solid var(--line); border-radius:var(--radius-card);
+    background:var(--card-bg); display:flex; flex-direction:column; gap:12px;
+  }
+  .evo-card .tag {
+    font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--accent);
+  }
+  .evo-card h3 {
+    margin:0; font-size:1.15rem; font-weight:700; line-height:1.3; color:var(--ink);
+  }
+  .evo-card p {
+    margin:0; font-size:.98rem; line-height:1.6; color:var(--ink-2);
+  }
+  .evo-note {
+    position:relative; margin-top:44px; padding:28px clamp(20px,3.5vw,36px);
+    border:1px solid var(--line); border-radius:var(--radius-card); background:var(--card-bg);
+  }
+  .evo-note .kicker {
+    display:block; margin-bottom:10px; font:600 11px/1 'JetBrains Mono',monospace;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--accent);
+  }
+  .evo-note p {
+    margin:0; font-size:1.05rem; line-height:1.6; color:var(--ink); max-width:72ch;
+  }
+
+  @media (max-width:900px) {
+    .evo-stats, .evo-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:720px) {
+    .evolution { padding:84px 20px; }
+  }
   /* ---------- WHY THIS MATTERS ---------- */
   .why {
     min-height:100svh; display:flex; align-items:center;
@@ -320,6 +383,52 @@
   </div>
   <div class="skip-hint" aria-hidden="true">click anywhere to skip</div>
   <button class="replay" id="replay">↻ replay</button>
+</section>
+
+<section class="evolution" id="evolution">
+  <div class="container">
+    <p class="eyebrow">Technological Shift</p>
+    <h2>How Surveillance Evolved</h2>
+    <p class="evo-lead">Over the past few decades, camera monitoring has expanded from giving humans the ability to see more to AI identification. Computer vision research has accelerated and increasingly contributed toward human surveillance.</p>
+
+    <div class="evo-stats">
+      <div class="evo-stat">
+        <b>5x+</b>
+        <span>Increase in CV papers linked to surveillance patents (1990s–2010s)</span>
+      </div>
+      <div class="evo-stat">
+        <b>88%</b>
+        <span>Annotated CV papers &amp; patents referencing data about humans</span>
+      </div>
+      <div class="evo-stat">
+        <b>68%</b>
+        <span>Specifically referencing human bodies and body parts</span>
+      </div>
+    </div>
+
+    <div class="evo-grid">
+      <article class="evo-card">
+        <span class="tag">01 · Beyond Faces</span>
+        <h3>Multi-Cue Person Recognition</h3>
+        <p>Computer vision can identify people even when faces are obscured by combining body shape and appearance, human attributes like age and gender, and surrounding scene context.</p>
+      </article>
+      <article class="evo-card">
+        <span class="tag">02 · Real-Time Matching</span>
+        <h3>Watchlists &amp; Biometric Flags</h3>
+        <p>Live automated facial recognition can instantaneously compare captured biometric data against pre-existing watchlists or central databases and alert law enforcement—including during public protests.</p>
+      </article>
+      <article class="evo-card">
+        <span class="tag">03 · Broader Deployment</span>
+        <h3>From Labs to Everyday Monitoring</h3>
+        <p>Capabilities demonstrated in personal photo recognition and research labs have scaled into public camera networks, police operations, and state-backed monitoring systems.</p>
+      </article>
+    </div>
+
+    <div class="evo-note">
+      <span class="kicker">Research Context</span>
+      <p>While computer vision supports beneficial fields like climate modeling and protein design, quantitative analysis shows the vast majority of tracked research and patents target human data—making governance and public oversight critical as these tools spread.</p>
+    </div>
+  </div>
 </section>
 
 <section class="why" id="why">
