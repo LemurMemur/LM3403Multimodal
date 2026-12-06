@@ -174,6 +174,18 @@
   .bar-row:hover .bd, .bar-row:focus-visible .bd { opacity:1; transform:none; }
   .bar-row:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:4px; }
   @media (prefers-reduced-motion: reduce) { .bar-row .bf { transition:none; } }
+  /* compare card (expanding vs. pulling back) */
+  .cmp-col { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+  .cmp-col h3 {
+    display:flex; align-items:center; gap:8px; margin:0 0 12px;
+    font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase;
+  }
+  .cmp-col.up h3 { color:var(--accent); }
+  .cmp-col.down h3 { color:var(--ink-2); }
+  .cmp-col h3 span { font-size:9px; }
+  .cmp-col ul { margin:0; padding-left:1.1em; display:grid; gap:8px; font-size:.92rem; line-height:1.55; color:var(--ink); }
+  .cmp-col.up li::marker { color:var(--accent); }
+  .cmp-col.down li::marker { color:var(--ink-2); }
   /* quote: camera subtitles */
   .q-subs {
     position:relative; margin:0; padding:32px 22px; text-align:center;
@@ -297,7 +309,34 @@ const placeholder = () => ({
 
 const REGIONS = [
   { id: 'r1', name: 'United States', color: 'var(--r1)', countries: ['840'],
-    countryNames: 'United States', ...placeholder() },
+    countryNames: 'United States',
+    stats: [],
+    // compare: who is gaining vs. giving up the power to use facial recognition (no single % exists for the US)
+    compare: {
+      big: 'A Shift in Power',
+      headline: 'Facial recognition technology (FRT) is expanding for police and government, while big tech companies are pulling back.',
+      columns: [
+        { label: 'Expanding', dir: 'up', items: [
+          '2020: George Floyd protesters in Minneapolis were identified and charged using FRT.',
+          '2024: San Francisco voters revoked the police FRT ban, giving police wider authority to use FRT and drones.',
+          'Clearview AI still supplies FRT tools to law enforcement.',
+        ] },
+        { label: 'Pulling back', dir: 'down', items: [
+          'Facebook stopped using its facial recognition system.',
+          'Microsoft, Amazon, and IBM stopped selling their facial recognition systems.',
+          'Driven by pressure from privacy advocates and users.',
+        ] },
+      ],
+    },
+    sections: [
+      { heading: 'Recent Events Shape Current Perspectives', bullets: [
+        'Americans are more accepting of facial recognition in schools than in hospitals or public spaces.',
+        'Gun violence in schools has led to calls for increased security and surveillance in academic settings.',
+        'Recent safety concerns and current events, not just history, strongly shape how people view surveillance.',
+      ] },
+      { heading: 'Researcher Summary: Why Schools Are Different',
+        quote: 'Pervasive gun violence in schools combined with perceived vulnerability of children may have created heightened awareness among U.S. survey participants.' },
+    ] },
   { id: 'r2', name: 'Australia', color: 'var(--r2)', countries: ['36'],
     countryNames: 'Australia', ...placeholder() },
   { id: 'r3', name: 'Germany', color: 'var(--r3)', countries: ['276'],
@@ -400,6 +439,16 @@ const REGIONS = [
               ${b.detail ? `<span class="bd">${esc(b.detail)}</span>` : ''}
             </div>`).join('')}
         </div>
+      </figure>`;
+    const k = r.compare;
+    if (k) chartEl.innerHTML += `
+      <figure class="rchart cmp">
+        <span class="rchart-big">${esc(k.big)}</span>
+        <p class="rchart-head">${esc(k.headline)}</p>
+        ${k.columns.map(col => `<div class="cmp-col ${col.dir}">
+            <h3><span aria-hidden="true">${col.dir === 'up' ? '▲' : '▼'}</span>${esc(col.label)}</h3>
+            <ul>${col.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
+          </div>`).join('')}
       </figure>`;
     chartEl.querySelectorAll('.bf').forEach((f, i) => f.style.setProperty('--rc', `var(--c${(i % 4) + 1})`));
     requestAnimationFrame(() => requestAnimationFrame(() =>
