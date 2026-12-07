@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Survey Draft</title>
+<title>Survey · Surveillance Technology</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,18 +20,6 @@
     --scan:.025; --radius:999px; --radius-card:18px; --key-radius:50%; --card-bg:rgba(255,255,255,.02);
     --btn-bg:linear-gradient(100deg,#ffb21f,#ff2d6f); --btn-ink:#16052e; --btn-hover:linear-gradient(100deg,#ffe45c,#ff6a3d);
     --r1:#ffe45c; --r2:#ffb21f; --r3:#ff6a3d; --r4:#ff2d6f;
-  }
-  body[data-theme="night"] {
-    --bg:#060807; --bg-2:#0b0f0d; --ink:#e7ece8; --ink-2:#8f9a93; --line:#222b26;
-    --accent:#9dffbf; --alert:#ffb020; --alert-ink:#0a0d0b;
-    --page-bg:radial-gradient(ellipse 90% 70% at 50% 0%, #0e1411 0%, #060807 70%);
-    --title-font:'Space Grotesk',system-ui,sans-serif; --title-case:uppercase; --title-track:-.035em;
-    --grad:linear-gradient(90deg,#5fb98a,#9dffbf);
-    --name-fill:linear-gradient(100deg,#e7ece8,#e7ece8);
-    --sel-bg:rgba(157,255,191,.05); --glow:rgba(157,255,191,.14); --sweep:rgba(207,255,224,.35);
-    --scan:.035; --radius:0; --radius-card:0; --key-radius:0; --card-bg:transparent;
-    --btn-bg:var(--ink); --btn-ink:#060807; --btn-hover:#9dffbf;
-    --r1:#e7ece8; --r2:#9dffbf; --r3:#5fb98a; --r4:#ffc35c;
   }
 
   /* ---------- BASE ---------- */
@@ -54,6 +42,8 @@
     font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2);
   }
   .brand { color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+  .topbar-left { display:flex; align-items:center; gap:18px; }
+  .topbar-clock { color:var(--ink-2); }
   .rec { width:8px; height:8px; border-radius:50%; background:var(--alert); animation:blink 1.2s steps(1) infinite; }
   @keyframes blink { 50% { opacity:.15; } }
   .topbar nav { display:flex; gap:22px; }
@@ -117,7 +107,7 @@
   .btn-primary:hover:not(:disabled) { background:var(--btn-hover); }
   .btn-ghost:hover:not(:disabled) { border-color:var(--ink); }
   .btn:disabled { opacity:.3; cursor:not-allowed; }
-  .btn:focus-visible, .opt:focus-visible, .switcher button:focus-visible, .topbar a:focus-visible {
+  .btn:focus-visible, .opt:focus-visible, .topbar a:focus-visible {
     outline:2px solid var(--accent); outline-offset:3px;
   }
 
@@ -137,14 +127,15 @@
 
   /* ---------- RESULT ---------- */
   .eyebrow { font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:0; }
-  .match-wrap { position:relative; display:inline-block; margin:52px 0 0; }
+  .match-wrap { position:relative; display:inline-block; margin:78px 0 0; }
   .match-name {
     margin:0; font-family:var(--title-font); text-transform:var(--title-case); letter-spacing:var(--title-track);
     font-weight:700; font-size:clamp(2.6rem,9vw,6rem); line-height:.95;
     background:var(--name-fill); -webkit-background-clip:text; background-clip:text; color:transparent;
   }
   body[data-theme="thermal"] .match-name { font-weight:400; }
-  .match-pct { font:600 13px/1 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); margin:22px 0 0; }
+  .match-name.tie { font-size:clamp(2rem,6.5vw,4.4rem); line-height:1.02; }
+  .match-pct { font:600 13px/1 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); margin:42px 0 0; }
 
   .bbox {
     position:absolute; inset:-18px -24px; pointer-events:none; opacity:0; transform:scale(1.22);
@@ -161,11 +152,7 @@
     font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:.14em; background:var(--alert); color:var(--alert-ink); padding:5px 7px;
   }
 
-  .lines { display:grid; gap:12px; max-width:620px; margin:36px 0 0; }
-  .lines span { display:block; height:10px; border-radius:2px; background:var(--line); }
-  .lines span:nth-child(2) { width:94%; } .lines span:nth-child(3) { width:82%; }
-
-  .breakdown { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  .breakdown { margin-top:36px; padding-top:28px; border-top:1px solid var(--line); }
   .breakdown h2 { font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-2); margin:0 0 24px; }
   .row { display:grid; grid-template-columns:150px 1fr 52px; align-items:center; gap:16px; margin-bottom:16px; }
   .row .name { font-weight:500; }
@@ -177,29 +164,14 @@
 
   .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:48px; }
 
-  /* ---------- STYLE SWITCHER (draft only) ---------- */
-  .switcher {
-    position:fixed; z-index:50; bottom:16px; left:50%; transform:translateX(-50%);
-    display:flex; align-items:center; gap:4px; padding:5px;
-    background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(10px);
-    border:1px solid var(--line); border-radius:999px;
-    font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.1em; white-space:nowrap;
-  }
-  .switcher .label { padding:0 8px 0 10px; color:var(--ink-2); }
-  .switcher button {
-    font:inherit; letter-spacing:inherit; background:none; border:0; color:var(--ink-2);
-    padding:9px 12px; border-radius:999px; cursor:pointer;
-  }
-  .switcher button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
-
   @media (max-width:640px) {
     .topbar { padding:18px 16px; }
     .topbar nav { gap:14px; }
+    .topbar-clock { display:none; }
     .scale { gap:6px; }
     .scale .opt { padding:16px 4px; }
     .scale .opt .key { width:34px; height:34px; }
-    .row { grid-template-columns:100px 1fr 44px; gap:10px; }
-    .switcher .label { display:none; }
+    .row { grid-template-columns:100px 1fr 52px; gap:10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .stage, .progress i, .row .fill, .bbox { transition:none; }
@@ -210,7 +182,10 @@
 <body data-theme="thermal">
 
 <header class="topbar">
-  <a class="brand" href="index.html"><span class="rec"></span>Site Name</a>
+  <div class="topbar-left">
+    <a class="brand" href="index.html"><span class="rec"></span>Surveillance Technology</a>
+    <span class="topbar-clock" id="topClock" aria-hidden="true"></span>
+  </div>
   <nav>
     <a href="index.html">Intro</a>
     <a href="survey.html" aria-current="page">Survey</a>
@@ -240,7 +215,7 @@
 
   <!-- RESULT SCREEN -->
   <section id="result" class="result stage" hidden>
-    <p class="eyebrow">Your closest match</p>
+    <p class="eyebrow" id="matchEyebrow">Your viewpoint is most similar to</p>
     <div class="match-wrap">
       <div class="bbox" aria-hidden="true">
         <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
@@ -249,7 +224,6 @@
       <h1 class="match-name" id="matchName">Region</h1>
     </div>
     <p class="match-pct" id="matchPct"></p>
-    <div class="lines" aria-label="Result description placeholder"><span></span><span></span><span></span></div>
 
     <div class="breakdown">
       <h2>How you compare</h2>
@@ -258,24 +232,19 @@
 
     <div class="actions">
       <a class="btn btn-primary" id="mapLink" href="#">Explore on the map →</a>
+      <a class="btn btn-primary" id="mapLink2" href="#" hidden>Explore on the map →</a>
       <button class="btn btn-ghost" id="retake">↻ Retake survey</button>
     </div>
   </section>
 </main>
-
-<div class="switcher" role="group" aria-label="Style draft">
-  <span class="label">STYLE</span>
-  <button data-set="thermal" aria-pressed="true">A · Thermal</button>
-  <button data-set="night" aria-pressed="false">B · Night CCTV</button>
-</div>
 
 <script>
 /* ============================================================
    SURVEY CONTENT — edit this block to fill in the real survey.
    - REGIONS: the four regions (id is used for scoring + color).
    - QUESTIONS:
-       type "choice": each option lists how strongly it matches
-                      each region (w: 0 = not at all, 2 = strongly).
+       type "choice": each option lists the points it gives each
+                      region (w: { r1: 1 } = +1 United States; {} = no points).
        type "scale":  agree/disagree 1–5; "expect" is where each
                       region would typically answer.
    ============================================================ */
@@ -287,35 +256,49 @@ const REGIONS = [
 ];
 
 const QUESTIONS = [
-  { type: 'choice', text: 'Question one placeholder — a multiple-choice question goes here?',
-    help: 'Optional helper text that gives a bit of context for the question.',
+  { type: 'choice', text: 'In which setting would you be most in favor of implementing surveillance cameras?',
     options: [
-      { label: 'Answer option A', w: { r1: 2, r2: 0, r3: 1, r4: 0 } },
-      { label: 'Answer option B', w: { r1: 0, r2: 2, r3: 0, r4: 1 } },
-      { label: 'Answer option C', w: { r1: 1, r2: 0, r3: 2, r4: 0 } },
-      { label: 'Answer option D', w: { r1: 0, r2: 1, r3: 0, r4: 2 } },
+      { label: 'Schools',   w: { r1: 1 } },
+      { label: 'Hospitals', w: {} },
+      { label: 'In public', w: { r4: 1 } },
     ] },
-  { type: 'scale', text: 'Statement placeholder — respondents rate how much they agree with it.',
-    help: '', expect: { r1: 4, r2: 2, r3: 5, r4: 1 } },
-  { type: 'choice', text: 'Question three placeholder — a longer question to test how two lines of text wrap in the layout?',
-    help: '',
+  { type: 'choice', text: 'On your city ballot this year is a proposition that enables the police to use facial recognition technology (FRT). The use of facial recognition for this purpose is currently banned. Do you:',
     options: [
-      { label: 'Answer option A', w: { r1: 0, r2: 2, r3: 1, r4: 0 } },
-      { label: 'Answer option B, written a little longer to check wrapping', w: { r1: 2, r2: 0, r3: 0, r4: 1 } },
-      { label: 'Answer option C', w: { r1: 0, r2: 0, r3: 2, r4: 2 } },
+      { label: 'Vote to walk back this ban and allow the police to use FRT', w: { r1: 1 } },
+      { label: 'Vote to keep this ban in place', w: {} },
     ] },
-  { type: 'scale', text: 'Another agree/disagree statement placeholder.',
-    help: 'Optional helper text.', expect: { r1: 2, r2: 5, r3: 3, r4: 4 } },
-  { type: 'choice', text: 'Question five placeholder?',
-    help: '',
+  { type: 'choice', text: 'What best describes your sentiments regarding privacy and security?',
     options: [
-      { label: 'Answer option A', w: { r1: 1, r2: 1, r3: 0, r4: 2 } },
-      { label: 'Answer option B', w: { r1: 2, r2: 0, r3: 1, r4: 0 } },
-      { label: 'Answer option C', w: { r1: 0, r2: 2, r3: 2, r4: 0 } },
-      { label: 'Answer option D', w: { r1: 0, r2: 0, r3: 1, r4: 1 } },
+      { label: 'Security is a considerably greater concern to me, as frequent surveillance already feels pretty typical', w: { r4: 1 } },
+      { label: 'Privacy is a major concern for me, alongside security', w: { r1: 1, r2: 1, r3: 1 } },
     ] },
-  { type: 'scale', text: 'Final statement placeholder.',
-    help: '', expect: { r1: 3, r2: 1, r3: 4, r4: 5 } },
+  { type: 'choice', text: 'What would be a primary reason for you to approve of new security cameras being installed in your area?',
+    options: [
+      { label: 'They would broadly help reduce minor crimes and unruly conduct', w: { r4: 1 } },
+      { label: 'If these cameras would only be used to track and identify criminals', w: { r3: 1 } },
+      { label: 'If they would only store your data temporarily', w: { r2: 1 } },
+    ] },
+  { type: 'choice', text: 'How should the power of surveillance be distributed?',
+    options: [
+      { label: 'I am okay with standard government surveillance, but strongly oppose surveillance by private companies.', w: { r1: 1, r2: 1 } },
+      { label: 'Amongst separate local and national government intelligence agencies, which are also distinct from the police. This ensures one governmental organization does not hold too much power.', w: { r3: 1 } },
+    ] },
+  { type: 'choice', text: 'Who are you least comfortable entrusting your data with?',
+    options: [
+      { label: 'Large tech companies with facial recognition products', w: { r1: 1 } },
+      { label: 'Social media corporations', w: { r2: 1 } },
+      { label: 'One government organization with overreaching power and authority', w: { r3: 1 } },
+    ] },
+  { type: 'choice', text: 'You discover that your license photos are being added to a national database that can be used for purposes outside of driving regulations. This is an example of function creep. You are:',
+    options: [
+      { label: 'Worried. I am not comfortable with this expansion of the use of my data.', w: { r2: 1 } },
+      { label: 'Okay with this. My data can be used if necessary to enhance security.', w: { r4: 1 } },
+    ] },
+  { type: 'choice', text: 'New surveillance policies are being proposed by the government. Does the scope of this new legislation impact how much you trust the government?',
+    options: [
+      { label: 'Yes, it could impact my view of the government.', w: {} },
+      { label: 'No, how narrow or broad these policies are typically wouldn’t impact my trust in the government.', w: { r3: 1 } },
+    ] },
 ];
 
 /* ============================================================
@@ -397,20 +380,16 @@ const QUESTIONS = [
     swap(quiz, () => { current = n; render(); });
   }
 
+  // points per region; sort is stable, so tied regions stay in REGIONS order
   function scores() {
     return REGIONS.map(r => {
-      let got = 0, max = 0;
+      let pts = 0;
       QUESTIONS.forEach((q, i) => {
-        if (q.type === 'choice') {
-          max += Math.max(...q.options.map(o => o.w[r.id] || 0));
-          got += q.options[answers[i]].w[r.id] || 0;
-        } else {
-          max += 4;
-          got += 4 - Math.abs(answers[i] - q.expect[r.id]);
-        }
+        if (q.type === 'choice') pts += q.options[answers[i]].w[r.id] || 0;
+        else pts += 4 - Math.abs(answers[i] - q.expect[r.id]);
       });
-      return { ...r, pct: max ? Math.round(got / max * 100) : 0 };
-    }).sort((a, b) => b.pct - a.pct);
+      return { ...r, pts };
+    }).sort((a, b) => b.pts - a.pts);
   }
 
   function analyze() {
@@ -420,23 +399,37 @@ const QUESTIONS = [
   }
 
   function showResult() {
-    const s = scores(), top = s[0];
+    const s = scores();
+    const winners = s.filter(r => r.pts === s[0].pts).slice(0, 2); // show at most 2 tied regions
+    const tie = winners.length > 1;
+    const most = Math.max(1, s[0].pts);
     analyzing.hidden = true; result.hidden = false; result.classList.remove('locked');
-    $('matchName').textContent = top.name;
-    $('matchPct').textContent = `${top.pct}% alignment`;
-    $('mapLink').href = `map.html#${top.id}`;
+    $('matchEyebrow').textContent = tie ? 'Your viewpoint is equally similar to' : 'Your viewpoint is most similar to';
+    const nameEl = $('matchName');
+    nameEl.classList.toggle('tie', tie);
+    nameEl.textContent = '';
+    winners.forEach((w, i) => {
+      if (i) nameEl.append(document.createElement('br'), '& ');
+      nameEl.append(w.name);
+    });
+    const p = s[0].pts;
+    $('matchPct').textContent = `${p} point${p === 1 ? '' : 's'}${tie ? ' each' : ''}`;
+    $('mapLink').href = `map.html#${winners[0].id}`;
+    $('mapLink').textContent = `Explore ${winners[0].name} on the map →`;
+    $('mapLink2').hidden = !tie;
+    if (tie) { $('mapLink2').href = `map.html#${winners[1].id}`; $('mapLink2').textContent = `Explore ${winners[1].name} on the map →`; }
     const rows = $('rows'); rows.innerHTML = '';
     s.forEach((r, i) => {
       const row = document.createElement('div');
-      row.className = 'row' + (i === 0 ? ' top' : '');
-      row.innerHTML = `<span class="name"></span><span class="track"><span class="fill"></span></span><span class="pct">${r.pct}%</span>`;
+      row.className = 'row' + (winners.includes(r) ? ' top' : '');
+      row.innerHTML = `<span class="name"></span><span class="track"><span class="fill"></span></span><span class="pct">${r.pts} pt${r.pts === 1 ? '' : 's'}</span>`;
       row.querySelector('.name').textContent = r.name;
       row.querySelector('.fill').style.background = r.color;
       rows.appendChild(row);
     });
     requestAnimationFrame(() => requestAnimationFrame(() => {
       result.classList.add('locked');
-      rows.querySelectorAll('.fill').forEach((f, i) => { f.style.width = s[i].pct + '%'; });
+      rows.querySelectorAll('.fill').forEach((f, i) => { f.style.width = (s[i].pts / most * 100) + '%'; });
     }));
   }
 
@@ -464,17 +457,17 @@ const QUESTIONS = [
 
   render();
 
-  // style switcher (draft only) — shares the saved choice with the intro page
-  const buttons = document.querySelectorAll('.switcher button');
-  function setTheme(name) {
-    document.body.dataset.theme = name;
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === name)));
-    try { localStorage.setItem('introTheme', name); } catch (e) {}
-  }
-  buttons.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.set)));
-  let saved = 'thermal';
-  try { saved = localStorage.getItem('introTheme') || 'thermal'; } catch (e) {}
-  setTheme(['thermal', 'night'].includes(saved) ? saved : 'thermal');
+})();
+</script>
+<script>
+(() => {
+  const el = document.getElementById('topClock');
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = new Date();
+    el.textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  };
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body>

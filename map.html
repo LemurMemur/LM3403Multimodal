@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Map Draft</title>
+<title>Map · Surveillance Technology</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,18 +22,6 @@
     --r1:#ffe45c; --r2:#ffb21f; --r3:#ff6a3d; --r4:#ff2d6f;
     --c1:#d9663f; --c2:#d6b356; --c3:#c93d6a; --c4:#d9913a; /* chart bars: muted heat colors */
     --quote-corner:#9b5cf0;
-  }
-  body[data-theme="night"] {
-    --bg:#060807; --bg-2:#0b0f0d; --ink:#e7ece8; --ink-2:#8f9a93; --line:#222b26;
-    --accent:#9dffbf; --alert:#ffb020; --alert-ink:#0a0d0b;
-    --page-bg:radial-gradient(ellipse 90% 70% at 40% 40%, #0e1411 0%, #060807 70%);
-    --title-font:'Space Grotesk',system-ui,sans-serif; --title-weight:700; --title-track:-.035em;
-    --name-fill:linear-gradient(100deg,#e7ece8,#e7ece8);
-    --land:#151c18; --border:#26302b; --glow-op:.35; --ocean-1:#0f1512; --ocean-2:#050706; --atmo:#9dffbf;
-    --scan:.035; --radius:0; --radius-card:0; --card-bg:transparent; --chip-glow:rgba(157,255,191,.15);
-    --r1:#e7ece8; --r2:#9dffbf; --r3:#5fb98a; --r4:#ffc35c;
-    --c1:#6fae8c; --c2:#c3cbc6; --c3:#4f8f6c; --c4:#9cc9ae; /* chart bars: muted greens */
-    --quote-corner:#8f9a93;
   }
 
   /* ---------- BASE ---------- */
@@ -57,6 +45,8 @@
     font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2);
   }
   .brand { color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+  .topbar-left { display:flex; align-items:center; gap:18px; }
+  .topbar-clock { color:var(--ink-2); }
   .rec { width:8px; height:8px; border-radius:50%; background:var(--alert); animation:blink 1.2s steps(1) infinite; }
   @keyframes blink { 50% { opacity:.15; } }
   .topbar nav { display:flex; gap:22px; }
@@ -204,24 +194,9 @@
     border-radius:var(--radius); cursor:pointer; transition:border-color .2s;
   }
   .btn:hover { border-color:var(--ink); }
-  .btn:focus-visible, .chip:focus-visible, .switcher button:focus-visible, .topbar a:focus-visible {
+  .btn:focus-visible, .chip:focus-visible, .topbar a:focus-visible {
     outline:2px solid var(--accent); outline-offset:3px;
   }
-
-  /* ---------- STYLE SWITCHER (draft only) ---------- */
-  .switcher {
-    position:fixed; z-index:50; bottom:16px; left:50%; transform:translateX(-50%);
-    display:flex; align-items:center; gap:4px; padding:5px;
-    background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(10px);
-    border:1px solid var(--line); border-radius:999px;
-    font:500 11px/1 'JetBrains Mono',monospace; letter-spacing:.1em; white-space:nowrap;
-  }
-  .switcher .label { padding:0 8px 0 10px; color:var(--ink-2); }
-  .switcher button {
-    font:inherit; letter-spacing:inherit; background:none; border:0; color:var(--ink-2);
-    padding:9px 12px; border-radius:999px; cursor:pointer;
-  }
-  .switcher button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
 
   @media (max-width:900px) {
     html, body { height:auto; }
@@ -230,16 +205,19 @@
     .panel { border-left:0; border-top:1px solid var(--line); margin-top:20px; padding:28px 16px 110px; overflow:visible; }
     .topbar { padding:18px 16px; }
     .topbar nav { gap:14px; }
+    .topbar-clock { display:none; }
     .hud-br { display:none; }
   }
-  @media (max-width:640px) { .switcher .label { display:none; } }
   @media (prefers-reduced-motion: reduce) { .bbox-g, .country, .glow path { transition:none; } }
 </style>
 </head>
 <body data-theme="thermal">
 
 <header class="topbar">
-  <a class="brand" href="index.html"><span class="rec"></span>Site Name</a>
+  <div class="topbar-left">
+    <a class="brand" href="index.html"><span class="rec"></span>Surveillance Technology</a>
+    <span class="topbar-clock" id="topClock" aria-hidden="true"></span>
+  </div>
   <nav>
     <a href="index.html">Intro</a>
     <a href="survey.html">Survey</a>
@@ -281,12 +259,6 @@
   </aside>
 </main>
 
-<div class="switcher" role="group" aria-label="Style draft">
-  <span class="label">STYLE</span>
-  <button data-set="thermal" aria-pressed="true">A · Thermal</button>
-  <button data-set="night" aria-pressed="false">B · Night CCTV</button>
-</div>
-
 <script>
 /* ============================================================
    REGION CONTENT — edit this block to fill in the research.
@@ -309,7 +281,6 @@ const placeholder = () => ({
 
 const REGIONS = [
   { id: 'r1', name: 'United States', color: 'var(--r1)', countries: ['840'],
-    countryNames: 'United States',
     stats: [],
     // compare: who is gaining vs. giving up the power to use facial recognition (no single % exists for the US)
     compare: {
@@ -324,7 +295,7 @@ const REGIONS = [
         { label: 'Pulling back', dir: 'down', items: [
           'Facebook stopped using its facial recognition system.',
           'Microsoft, Amazon, and IBM stopped selling their facial recognition systems.',
-          'Driven by pressure from privacy advocates and users.',
+          'This has been driven by pressure from privacy advocates and users.',
         ] },
       ],
     },
@@ -338,10 +309,9 @@ const REGIONS = [
         quote: 'Pervasive gun violence in schools combined with perceived vulnerability of children may have created heightened awareness among U.S. survey participants.' },
     ] },
   { id: 'r2', name: 'Australia', color: 'var(--r2)', countries: ['36'],
-    countryNames: 'Australia',
     stats: [],
     sections: [
-      { heading: 'Historical Impact on Modern Perspectives', bullets: [
+      { heading: 'Surveillance Expansion Through Practice', bullets: [
         'During the COVID-19 pandemic, police use of public health check-in data for criminal investigations drew public criticism and prompted state legislation restricting access to the records.',
         'The Optus and Medibank data breaches exposed gaps in how companies protected personal records, adding to concerns about the security of collected data.',
         'These events help explain why control over personal data matters in debates over plans to use driver’s licence photos in a national facial recognition database.',
@@ -357,7 +327,6 @@ const REGIONS = [
       ],
     } },
   { id: 'r3', name: 'Germany', color: 'var(--r3)', countries: ['276'],
-    countryNames: 'Germany',
     stats: [],
     sections: [
       { heading: 'Historical Impact on Modern Perspectives', bullets: [
@@ -441,7 +410,8 @@ const REGIONS = [
     const i = REGIONS.indexOf(r);
     $('rNum').textContent = `Region ${pad(i + 1)} / ${pad(REGIONS.length)}`;
     $('rName').textContent = r.name;
-    $('rCountries').textContent = r.countryNames;
+    $('rCountries').textContent = r.countryNames || '';
+    $('rCountries').hidden = !r.countryNames;
     const c = r.chart, chartEl = $('rChart');
     chartEl.innerHTML = !c ? '' : `
       <figure class="rchart">
@@ -674,17 +644,17 @@ const REGIONS = [
     $('loading').textContent = "Couldn't load the map — it needs an internet connection.";
   });
 
-  // style switcher (draft only) — shares the saved choice with the other pages
-  const buttons = document.querySelectorAll('.switcher button');
-  function setTheme(name) {
-    document.body.dataset.theme = name;
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === name)));
-    try { localStorage.setItem('introTheme', name); } catch (e) {}
-  }
-  buttons.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.set)));
-  let saved = 'thermal';
-  try { saved = localStorage.getItem('introTheme') || 'thermal'; } catch (e) {}
-  setTheme(['thermal', 'night'].includes(saved) ? saved : 'thermal');
+})();
+</script>
+<script>
+(() => {
+  const el = document.getElementById('topClock');
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = new Date();
+    el.textContent = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  };
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body>
