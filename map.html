@@ -129,6 +129,7 @@
   .r-section p { margin:0; line-height:1.65; color:var(--ink); }
   .r-section ul { margin:0; padding-left:1.2em; display:grid; gap:10px; line-height:1.65; color:var(--ink); }
   .r-section li::marker { color:var(--accent); }
+  .r-section .bullet-divider { margin-top:4px; padding-top:10px; border-top:1px solid var(--line); }
   .lines { display:grid; gap:10px; }
   .lines span { display:block; height:9px; border-radius:2px; background:var(--line); }
   .lines span:nth-child(2) { width:93%; } .lines span:nth-child(3) { width:70%; }
@@ -311,13 +312,18 @@ const REGIONS = [
   { id: 'r2', name: 'Australia', color: 'var(--r2)', countries: ['36'],
     stats: [],
     sections: [
-      { heading: 'Surveillance Expansion Through Practice', bullets: [
-        'During the COVID-19 pandemic, police use of public health check-in data for criminal investigations drew public criticism and prompted state legislation restricting access to the records.',
-        'The Optus and Medibank data breaches exposed gaps in how companies protected personal records, adding to concerns about the security of collected data.',
-        'These events help explain why control over personal data matters in debates over plans to use driver’s licence photos in a national facial recognition database.',
+      { heading: 'Historical Perspective', dividerAfter: 1, bullets: [
+        'In 2021, 71.8% of Australian study participants trusted federal agencies to protect their privacy. Only 19.5% trusted social media companies.',
+        'During the COVID-19 pandemic, law enforcement used check-in records collected for COVID-19 exposure to investigate crimes. In 2021, 70.3% of Australian study participants worried their COVID-19 data would be kept.',
+        'In 2022, data breaches at two major Australian companies raised concerns about how companies protect personal data.',
       ] },
-      { heading: 'Australian Views on Surveillance',
-        quote: 'In a 2021 survey, Australians who trusted institutions more were generally more open to surveillance. The possibility of being identified raised concerns, and respondents wanted more say over what happened to their personal information. The study reports that ‘The vast majority of respondents expressed a strong desire to have the power to opt out of surveillance involving image capture.’' },
+      { heading: 'Current Perspective (2021 Study)', dividerAfter: 1, bullets: [
+        '27.1% of Australian study participants would reconsider where to shop if store CCTV footage were automatically added to a national facial recognition database.',
+        'Around 69% of Australian study participants felt unable to control what CCTV recorded about them.',
+        '72% of Australian study participants felt unable to make an informed decision about facial recognition.',
+      ] },
+      { heading: 'Researcher Insight',
+        quote: 'The vast majority of respondents expressed a strong desire to have the power to opt out of surveillance involving image capture.' },
     ],
     chart: {
       big: '79.9%',
@@ -445,7 +451,7 @@ const REGIONS = [
     $('rSections').innerHTML = r.sections.map(s =>
       `<section class="r-section"><h2>${esc(s.heading)}</h2>${
         s.quote ? quoteHTML(s)
-        : s.bullets ? `<ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`
+        : s.bullets ? `<ul>${s.bullets.map((b, i) => `<li${i === s.dividerAfter ? ' class="bullet-divider"' : ''}>${esc(b)}</li>`).join('')}</ul>`
         : s.body ? `<p>${esc(s.body)}</p>` : lines()}</section>`).join('');
   }
 
